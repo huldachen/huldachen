@@ -7,15 +7,18 @@ Currently in 📍Bay Area, Solving Challenges in Chemistry & Biology
 ## Selected projects
 
 - **[antibody-plm-benchmark](https://github.com/huldachen/antibody-plm-benchmark)** —
-  No *zero-shot* PLM, inverse-folding model, or low-N regressor beats counting
-  mutations at retrieving antibody affinity improvers — a result that only
-  appears under distance-aware splits, budget-matched precision@K, and
-  tier-separated positive sets. Supervision *does* fix the anti-prediction
-  (cross-fitted near-improver AUROC 0.45 → 0.90), but the pretrained model
-  contributes none of it: a LoRA-tuned ESM-2-650M is indistinguishable from a
-  logistic regression on 260 one-hot features (paired DeLong, Δ = +0.0015 ±
-  0.017, p = 0.932), and across three datasets never beats a cheap sequence
-  encoding — losing outright to a 3-mer ridge on KyDab.
+  An installable evaluation harness for antibody variant-fitness claims, plus the
+  study that produced it. Published benchmarks disagree about the same models
+  because they measure different things, so the harness makes the choice explicit:
+  beat-parent improver retrieval separated from binder classification,
+  budget-matched precision@K, near-duplicate leakage quantified, and likelihood
+  and structure scores controlled for mutation count. Seven pre-commit guards
+  re-derive every published number from the CSV and row it came from, and pin each
+  dataset to its redistribution terms. From the study: a fixed-backbone
+  inverse-folding correlation with measured affinity (ρ = +0.135, p = 0.006) does
+  not survive that control (partial ρ = −0.074, n.s.), and a LoRA-tuned
+  ESM-2-650M is indistinguishable from a logistic regression on 260 one-hot
+  features (paired DeLong, Δ = +0.0015 ± 0.017, p = 0.932).
 
 - **[immune-receptor-eval](https://github.com/huldachen/immune-receptor-eval)** —
   V-gene + CDR3β length alone reach 0.788 mean per-epitope AUROC on TCR–pMHC
