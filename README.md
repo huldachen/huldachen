@@ -13,9 +13,9 @@ Currently in 📍Bay Area, Solving Challenges in Chemistry & Biology
   tier-separated positive sets. Supervision *does* fix the anti-prediction
   (cross-fitted near-improver AUROC 0.45 → 0.90), but the pretrained model
   contributes none of it: a LoRA-tuned ESM-2-650M is indistinguishable from a
-  logistic regression on 260 one-hot features (paired DeLong, p = 0.995), and
-  across three datasets never beats a cheap sequence encoding — losing outright
-  to a 3-mer ridge on KyDab.
+  logistic regression on 260 one-hot features (paired DeLong, Δ = +0.0015 ±
+  0.017, p = 0.932), and across three datasets never beats a cheap sequence
+  encoding — losing outright to a 3-mer ridge on KyDab.
 
 - **[immune-receptor-eval](https://github.com/huldachen/immune-receptor-eval)** —
   V-gene + CDR3β length alone reach 0.788 mean per-epitope AUROC on TCR–pMHC
