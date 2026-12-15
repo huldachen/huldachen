@@ -12,13 +12,19 @@ Currently in 📍Bay Area, Solving Challenges in Chemistry & Biology
   because they measure different things, so the harness makes the choice explicit:
   beat-parent improver retrieval separated from binder classification,
   budget-matched precision@K, near-duplicate leakage quantified, and likelihood
-  and structure scores controlled for mutation count. Seven pre-commit guards
-  re-derive every published number from the CSV and row it came from, and pin each
-  dataset to its redistribution terms. From the study: a fixed-backbone
+  and structure scores controlled for mutation count. Each published number is
+  mapped to the CSV and row it came from in `docs/numbers.json`, and each dataset
+  to its redistribution terms in `data/provenance.json`; the checks that enforce
+  both currently run from a private working tree, and moving them into the public
+  repository with CI is the next piece of work. From the study: a fixed-backbone
   inverse-folding correlation with measured affinity (ρ = +0.135, p = 0.006) does
-  not survive that control (partial ρ = −0.074, n.s.), and a LoRA-tuned
-  ESM-2-650M is indistinguishable from a logistic regression on 260 one-hot
-  features (paired DeLong, Δ = +0.0015 ± 0.017, p = 0.932).
+  not survive control for full-CDR mutation count (partial ρ = −0.074, n.s.), and
+  a LoRA-tuned ESM-2-650M is indistinguishable from a logistic regression on 260
+  one-hot CDR-H3 features (paired DeLong, Δ = +0.0015 ± 0.017, p = 0.932,
+  cross-fitted over 1,238 unique sequences). A full-text priority audit in
+  December 2026 found three of the project's four novelty claims already
+  published, two by papers in its own reference list; the repository is presented
+  as a harness and a record of that audit, not as a novel finding.
 
 - **[immune-receptor-eval](https://github.com/huldachen/immune-receptor-eval)** —
   V-gene + CDR3β length alone reach 0.788 mean per-epitope AUROC on TCR–pMHC
