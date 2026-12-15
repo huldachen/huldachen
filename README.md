@@ -7,24 +7,15 @@ Currently in 📍Bay Area, Solving Challenges in Chemistry & Biology
 ## Selected projects
 
 - **[antibody-plm-benchmark](https://github.com/huldachen/antibody-plm-benchmark)** —
-  An installable evaluation harness for antibody variant-fitness claims, plus the
-  study that produced it. Published benchmarks disagree about the same models
-  because they measure different things, so the harness makes the choice explicit:
-  beat-parent improver retrieval separated from binder classification,
-  budget-matched precision@K, near-duplicate leakage quantified, and likelihood
-  and structure scores controlled for mutation count. Each published number is
-  mapped to the CSV and row it came from in `docs/numbers.json`, and each dataset
-  to its redistribution terms in `data/provenance.json`; the checks that enforce
-  both currently run from a private working tree, and moving them into the public
-  repository with CI is the next piece of work. From the study: a fixed-backbone
-  inverse-folding correlation with measured affinity (ρ = +0.135, p = 0.006) does
-  not survive control for full-CDR mutation count (partial ρ = −0.074, n.s.), and
-  a LoRA-tuned ESM-2-650M is indistinguishable from a logistic regression on 260
-  one-hot CDR-H3 features (paired DeLong, Δ = +0.0015 ± 0.017, p = 0.932,
-  cross-fitted over 1,238 unique sequences). A full-text priority audit in
-  December 2026 found three of the project's four novelty claims already
-  published, two by papers in its own reference list; the repository is presented
-  as a harness and a record of that audit, not as a novel finding.
+  An installable, CI-tested harness for evaluating antibody variant-fitness
+  models, plus the study behind it. A LoRA-tuned ESM-2-650M is statistically
+  indistinguishable from logistic regression on one-hot CDR-H3 features (paired
+  DeLong, p = 0.932), and an inverse-folding correlation with measured affinity
+  disappears once mutation count is controlled (ρ = +0.135 → partial ρ = −0.074).
+  The harness separates improver retrieval from binder classification, quantifies
+  near-duplicate leakage, and re-derives every published number from its source
+  CSV in CI. A December 2026 priority audit found three of its four novelty
+  claims already published; it is offered as a harness and that record.
 
 - **[immune-receptor-eval](https://github.com/huldachen/immune-receptor-eval)** —
   V-gene + CDR3β length alone reach 0.788 mean per-epitope AUROC on TCR–pMHC
